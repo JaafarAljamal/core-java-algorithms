@@ -26,7 +26,10 @@ public class Main {
 		// Call runSearchingAlgorithms() method
 		runSearchingAlgorithms(sortedArray, max);
 		
-		scanner.close();
+		scanner.nextLine(); // Consume leftover newline after integer reads
+		runStringAlgorithms(scanner);
+		
+		scanner.close();		
 	}
 	
 	/**
@@ -116,6 +119,31 @@ public class Main {
 	private static void runSearchingAlgorithms(int[] sortedArray, int target) {
 		int maxIndex = BinarySearch.binarySearch(sortedArray, target);
 		System.out.println("The Index of the Target in the Array: " + maxIndex);		
+	}
+	
+	private static void runStringAlgorithms(Scanner scanner) {
+		System.out.println("\n=== String Algorithms ===");
+
+		String[] samples = {
+			"A man, a plan, a canal: Panama!",
+			"121",
+			"123",
+			"   ",
+			null
+		};
+
+		for (String sample : samples) {
+			try {
+				boolean result = Palindrome.isPalindrome(sample);
+				System.out.println("isPalindrome(\"" + sample + "\") = " + result);
+			} catch (NullPointerException e) {
+				System.out.println("isPalindrome(null) threw NullPointerException: " + e.getMessage());
+			}
+		}
+
+		System.out.print("Enter a custom text to test Palindrome: ");
+		String userText = scanner.nextLine();
+		System.out.println("Result: " + Palindrome.isPalindrome(userText));
 	}
 
 }
